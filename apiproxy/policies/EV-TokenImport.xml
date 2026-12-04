@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables name="EV-TokenImport">
+  <JSONPayload>
+    <Variable name="external_access_token">
+      <JSONPath>$.access_token</JSONPath>
+    </Variable>
+    <Variable name="request.formparam.client_id">
+      <JSONPath>$.client_id</JSONPath>
+    </Variable>
+    <Variable name="appName">
+      <JSONPath>$.app_name</JSONPath>
+    </Variable>
+    <Variable name="scope">
+      <JSONPath>$.scope</JSONPath>
+    </Variable>
+    <Variable name="expiresIn">
+      <JSONPath>$.expires_in</JSONPath>
+    </Variable>
+  </JSONPayload>
+  <Source>request</Source>
+</ExtractVariables>

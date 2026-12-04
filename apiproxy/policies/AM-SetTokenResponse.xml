@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="AM-SetTokenResponse">
+  <DisplayName>AM-SetTokenResponse</DisplayName>
+  <Set>
+    <Payload contentType="application/json">
+            {
+                "access-token":"{apigee.access_token}",
+                "client_id":"{apigee.client_id}"
+            }
+        </Payload>
+  </Set>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>

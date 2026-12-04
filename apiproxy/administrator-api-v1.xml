@@ -1,0 +1,19 @@
+<APIProxy revision="30" name="administrator-api-v1">
+    <DisplayName>administrator-api-v1</DisplayName>
+    <Description></Description>
+    <CreatedAt>1796302682174</CreatedAt>
+    <LastModifiedAt>1796302682174</LastModifiedAt>
+    <BasePaths>/administrator-api-v1</BasePaths>
+    <Policies>
+        <Policy>VerifyAPIKey</Policy>
+        <Policy>OAuthV2-ImportToken</Policy>
+        <Policy>EV-TokenImport</Policy>
+        <Policy>OAuthV2-GenerateAccessToken</Policy>
+        <Policy>AM-Set-External-Authorization</Policy>
+        <Policy>AM-SetTokenResponse</Policy>
+        <Policy>SC-SaveToken</Policy>
+    </Policies>
+    <ProxyEndpoints>
+        <ProxyEndpoint>default</ProxyEndpoint>
+    </ProxyEndpoints>
+</APIProxy>

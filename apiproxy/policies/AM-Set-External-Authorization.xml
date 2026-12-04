@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage name="AM-Set-External-Authorization">
+  <DisplayName>AM-Set-External-Authorization</DisplayName>
+  <AssignVariable>
+    <Name>oauth_external_authorization_status</Name>
+    <Value>true</Value>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>request.formparam.grant_type</Name>
+    <Value>client_credentials</Value>
+  </AssignVariable>
+  <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+</AssignMessage>

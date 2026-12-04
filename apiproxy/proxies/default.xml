@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="default">
+  <Description/>
+  <FaultRules/>
+  <PreFlow name="PreFlow">
+    <Request/>
+    <Response/>
+  </PreFlow>
+  <Flows>
+    <Flow name="generate-accesstoken">
+      <Request>
+        <Step>
+          <Name>OAuthV2-GenerateAccessToken</Name>
+        </Step>
+      </Request>
+      <Response>
+        <Step>
+          <Name>AM-SetTokenResponse</Name>
+        </Step>
+      </Response>
+      <Condition>(proxy.pathsuffix MatchesPath "/token") and (request.verb = "POST")</Condition>
+    </Flow>
+    <Flow name="save-accesstoken">
+      <Request>
+        <Step>
+          <Name>EV-TokenImport</Name>
+        </Step>
+        <Step>
+          <Name>AM-Set-External-Authorization</Name>
+        </Step>
+        <Step>
+          <Name>VerifyAPIKey</Name>
+        </Step>
+        <Step>
+          <Name>OAuthV2-ImportToken</Name>
+        </Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/token-store") and (request.verb = "POST")</Condition>
+    </Flow>
+  </Flows>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response/>
+  </PostFlow>
+  <HTTPProxyConnection>
+    <BasePath>/administrator-api-v1</BasePath>
+    <VirtualHost>secure</VirtualHost>
+    <Properties/>
+  </HTTPProxyConnection>
+  <RouteRule name="default">
+    <Condition>request.verb != "OPTIONS"</Condition>
+    <!-- <TargetEndpoint>default</TargetEndpoint> -->
+  </RouteRule>
+</ProxyEndpoint>

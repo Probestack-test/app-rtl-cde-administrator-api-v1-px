@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ServiceCallout name="SC-SaveToken">
+  <Request variable="tokenVariable"/>
+  <HTTPTargetConnection>
+    <URL>http://token-storage-service/save</URL>
+  </HTTPTargetConnection>
+</ServiceCallout>
